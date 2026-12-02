@@ -18,11 +18,13 @@ for anything visual also look at it in the browser (Playwright).
 - **The formula** lives in `src/lib/evasion.ts` (pure functions, tested in `test/evasion.test.ts`); the README
   describes it for players — keep both in sync.
 - **shadcn components are generated, never hand-written or edited.** Add them with
-  `pnpm dlx shadcn@latest add <name>` (preset `b5KtPvff6`, style `base-sera`, Base UI primitives) into
+  `pnpm dlx shadcn@latest add <name>` (preset `b1oVxvbE`, style `base-sera`, Base UI primitives) into
   `src/components/ui/`. Own components live in `src/components/`.
 - **Theme comes from the starter** (`@exi/theme`). Never edit the theme part of `src/index.css` (everything above the
   "project styles" comment); change it in the starter and reinstall with
-  `pnpm dlx shadcn@latest add @exi/theme --overwrite`. Project CSS (sprites) goes below that comment.
+  `pnpm dlx shadcn@latest add @exi/theme --overwrite`. The theme is the full
+  palette (colours, radius, focus ring, font) and needs no preset applied first; the preset only sets component style.
+  Project CSS (sprites) goes below that comment.
 - **Russian only.** UI strings still go through `t()` (`src/messages/ru.json`); `en.json` is an empty placeholder, so
   there is no language switch. Not translated at all: game data (resource names, "Следящее око").
 - `src/lib/i18n.ts`, `src/lib/storage.ts`, `src/hooks/use-stored.ts` and `theme-provider.tsx` come from the starter —
